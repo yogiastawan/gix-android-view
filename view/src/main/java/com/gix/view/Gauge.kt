@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -57,7 +56,7 @@ fun Gauge(
     digitNumber: Byte = 1,
     minValue: Float = 0f,
     maxValue: Float = 100f,
-    backgroundShape: Shape = RoundedCornerShape(8)
+    backgroundShape: Shape = GixDefault.backgroundShape
 ) {
     val density = LocalDensity.current
 
@@ -310,14 +309,15 @@ fun Gauge(
 @Preview(
     showBackground = true,
     apiLevel = 35,
-    uiMode = Configuration.UI_MODE_NIGHT_YES
+    uiMode = Configuration.UI_MODE_NIGHT_NO,
+    name = "Light"
 )
 @Composable
-fun Preview() {
+fun PreviewDark() {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.padding(3.dp)//.background(GixDefault.colors()
-        //.colorContainer)
+        modifier = Modifier.padding(3.dp).background(GixDefault.colors()
+        .colorContainer)
     ) {
         var value by remember { mutableFloatStateOf(0f) }
         Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
@@ -369,4 +369,69 @@ fun Preview() {
 
 
 }
+
+@Preview(
+    showBackground = true,
+    apiLevel = 35,
+    uiMode = Configuration.UI_MODE_NIGHT_YES,
+    name = "Dark"
+)
+@Composable
+fun PreviewLight() {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.padding(3.dp).background(GixDefault.colors()
+        .colorContainer)
+    ) {
+        var value by remember { mutableFloatStateOf(0f) }
+        Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+            Gauge(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(8.dp),
+                label = "Temp",
+                unit = "C",
+                value = value
+            )
+
+            Gauge(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(8.dp),
+                label = "Load",
+                unit = "%",
+                value = value,
+                digitNumber = 0
+            )
+
+            Gauge(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(8.dp),
+                label = "Level",
+                unit = "feet",
+                value = value,
+                digitNumber = 2
+            )
+        }
+
+        Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+            Button(onClick = {
+                value += 1f
+            }) {
+                Text("+")
+            }
+
+            Button(onClick = {
+                value -= 10f
+            }) {
+                Text("-")
+            }
+        }
+
+    }
+
+
+}
+
 
