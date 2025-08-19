@@ -49,13 +49,13 @@ fun Gauge(
     modifier: Modifier,
     label: String,
     unit: String,
+    value: Float = 0f,
+    minValue: Float = 0f,
+    maxValue: Float = 100f,
     color: Color = GixDefault.colors().colorPrimary,
     colorTrack: Color = GixDefault.colors().colorHolder,
     colorBackground: Color = GixDefault.colors().colorContainer,
-    value: Float = 0f,
     digitNumber: Byte = 1,
-    minValue: Float = 0f,
-    maxValue: Float = 100f,
     backgroundShape: Shape = GixDefault.backgroundShape
 ) {
     val density = LocalDensity.current
@@ -316,8 +316,12 @@ fun Gauge(
 fun PreviewDark() {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.padding(3.dp).background(GixDefault.colors()
-        .colorContainer)
+        modifier = Modifier
+            .padding(3.dp)
+            .background(
+                GixDefault.colors()
+                    .colorContainer
+            )
     ) {
         var value by remember { mutableFloatStateOf(0f) }
         Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
@@ -380,8 +384,12 @@ fun PreviewDark() {
 fun PreviewLight() {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.padding(3.dp).background(GixDefault.colors()
-        .colorContainer)
+        modifier = Modifier
+            .padding(3.dp)
+            .background(
+                GixDefault.colors()
+                    .colorContainer
+            )
     ) {
         var value by remember { mutableFloatStateOf(0f) }
         Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
