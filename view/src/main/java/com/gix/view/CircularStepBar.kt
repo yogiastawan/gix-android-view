@@ -306,7 +306,10 @@ fun CircularStepBarLightPreview() {
                     .padding(8.dp),
                 label = "Humidity",
                 unit = "%",
-                value = value
+                value = value,
+                color = GixDefault.colors(GreenAmbientColor).colorPrimary,
+                colorTrack = GixDefault.colors(GreenAmbientColor).colorHolder,
+                colorBackground = GixDefault.colors(GreenAmbientColor).colorContainer
             )
 
             CircularStepBar(
@@ -328,7 +331,10 @@ fun CircularStepBarLightPreview() {
                 label = "Level",
                 unit = "cm",
                 value = value,
-                stepNumber = 8
+                stepNumber = 8,
+                color = GixDefault.colors(LemonAmbientColor).colorPrimary,
+                colorTrack = GixDefault.colors(LemonAmbientColor).colorHolder,
+                colorBackground = GixDefault.colors(LemonAmbientColor).colorContainer
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -358,8 +364,7 @@ fun CircularStepBarDarkPreview() {
                 color = GixDefault.colors
                     ().colorContainer
             )
-            .padding(8.dp),
-        horizontalAlignment =
+            .padding(8.dp), horizontalAlignment =
             Alignment.CenterHorizontally
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -369,7 +374,10 @@ fun CircularStepBarDarkPreview() {
                     .padding(8.dp),
                 label = "Humidity",
                 unit = "%",
-                value = value
+                value = value,
+                color = GixDefault.colors(GreenAmbientColor).colorPrimary,
+                colorTrack = GixDefault.colors(GreenAmbientColor).colorHolder,
+                colorBackground = GixDefault.colors(GreenAmbientColor).colorContainer
             )
 
             CircularStepBar(
@@ -391,7 +399,10 @@ fun CircularStepBarDarkPreview() {
                 label = "Level",
                 unit = "cm",
                 value = value,
-                stepNumber = 8
+                stepNumber = 8,
+                color = GixDefault.colors(LemonAmbientColor).colorPrimary,
+                colorTrack = GixDefault.colors(LemonAmbientColor).colorHolder,
+                colorBackground = GixDefault.colors(LemonAmbientColor).colorContainer
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
